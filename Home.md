@@ -1,6 +1,25 @@
 Welcome to the stringMathExpressionEvaluator wiki!
 
-Available operators ordered from highest to lowest precedence:
+StringMathExpressionEvaluator evaluates all math expressions using Java's double precision arithmetic.
+
+## Numbers
+Number strings are represented as a series of decimal digits (with or without a decimal point). Scientific notation is also supported using the standard E notation. All numbers can be preceded by an optional sign. Some examples of valid number strings are:
+
+| Number String | Floating point value |
+| :---: | :---: |
+| "2" | 2.0 |
+| "2.3" | 2.3 |
+| "+2" | 2.0 |
+| "-2.3" | -2.3 |
+| ".3" | 0.3 |
+| "-.3" | -0.3 |
+| "2.99792458e8" | 2.99792458x10<sup>8</sup> |
+| "2.99792458e+08" | 2.99792458x10<sup>8</sup> |
+| "+2.99792458e+008" | 2.99792458x10<sup>8</sup> |
+| "1.38065e-23" | 1.38065x10<sup>-23</sup> |
+
+## Operators
+The table below lists the available operators and is ordered from highest to lowest precedence:
 
 | <span> | <span> | <span> | <span> | <span> |
 | --- | --- | --- | --- | --- |
@@ -11,7 +30,12 @@ Available operators ordered from highest to lowest precedence:
 | > | >= | < | <= | greater than, greater than or equal, less than, less than or equal |
 | == | != |    |    | equality, non-equality |
 
-Available functions:
+Operators at the same level of precedence are evaluated left to right within the expression with the exception of the exponentiation operator. In other words, "7\*4/2%3" is equivalent to "((7\*4)/2)%3" but "1.2^1.3^1.4^1.5" is equivalent to "1.2^(1.3^(1.4^1.5))".
+
+Also note that unlike standard Java, the relational operators return a floating point type rather than a boolean type. They return floating point 1.0 if the relation is true and 0.0 if the relation is false. This is similar to their behavior in C or C++ where the floating point value of 0.0 is treated as false and any non-zero value is treated as true.
+
+## Functions
+The table below lists the available functions (those in **bold** are exactly equivalent to their namesake in <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html">java.lang.Math</a>):
 
 | Function | Description |
 | :------- | :---------- |
@@ -44,18 +68,18 @@ Available functions:
 | **todegrees(x)** | Returns x radians converted to degrees |
 | not(x) | Returns 0.0 if x is non-zero otherwise returns 1.0 |
 | fact(x) | Returns the factorial of x, that is x! |
-| atan(y, x) | Returns the four quadrant arctangent |
-| **atan2(y, x)** | Returns the four quadrant arctangent |
+| atan(y, x) | Returns the four-quadrant arctangent |
+| **atan2(y, x)** | Returns the four-quadrant arctangent |
 | **hypot(x, y)** | Returns sqrt(x^2 + y^2) |
 | log(b, x) | Returns the base b logarithm of x |
 | **max(x, y)** | Returns the more positive of x and y
 | **min(x, y)** | Returns the more negative of x and y |
 | **pow(x, y)** | Returns x to the power of y (same as x^y)|
-| and(x, y) | Returns 1.0 if x and y are both non-zero, otherwise returns 0.0 |
-| or(x, y) | Returns 1.0 if either x or y or both are non-zero |
-| xor(x, y) | Returns 1.0 if either x or y but not both are non-zero |
+| and(x, y) | Returns 1.0 (true) if x and y are both non-zero (true), otherwise returns 0.0 (false) |
+| or(x, y) | Returns 1.0 (true) if either x or y or both are non-zero (true), otherwise returns 0.0 (false) |
+| xor(x, y) | Returns 1.0 (true) if either x or y but not both are non-zero (true), otherwise returns 0.0 (false) |
 | comb(m, n) | Number of combinations of m items taken n at a time |
-| perm(m , n) | Number of permutation of m items taken n at a time |
-| if(a, b, c) | If a is non-zero b is returned otherwise c is returned |
+| perm(m , n) | Number of permutations of m items taken n at a time |
+| if(a, b, c) | Returns b if a is non-zero (true), otherwise c is returned |
 
 
