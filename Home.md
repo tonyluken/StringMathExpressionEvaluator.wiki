@@ -43,39 +43,39 @@ The table below lists the available functions (those in **bold** are exactly equ
 | pi() | The ratio of a circle's circumference to its diameter, see [java.lang.Math.PI](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#PI) |
 | e() | The base of the natural logarithms, see [java.lang.Math.E](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#E) |
 | **abs(x)** | Returns the absolute value of x, see [java.lang.Math.abs](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#abs-double-) |
-| **ceil(x)** | Returns x rounded up to the nearest integer |
-| **floor(x)** | Returns x rounded down to the nearest integer |
-| **round(x)** | Returns x rounded to the nearest integer |
-| **signum(x)** | Returns -1.0 if x is less than zero, +1.0 if x is greater than zero, or 0.0 is x is equal to zero |
-| **sqrt(x)** | Returns the square root of x |
-| **cbrt(x)** | Returns the cube root of x |
-| **sin(x)** | Returns the sine of x |
-| **cos(x)** | Returns the cosine of x |
-| **tan(x)** | Returns the tangent of x |
-| **asin(x)** | Returns the arcsine of x |
-| **acos(x)** | Returns the arccosine of x |
-| **atan(x)** | Returns the arctangent of x |
-| **sinh(x)** | Returns the hyperbolic sine of x |
-| **cosh(x)** | Returns the hyperbolic cosine of x |
-| **tanh(x)** | Returns the hyperbolic tangent of x |
+| **ceil(x)** | Returns x rounded up to the nearest integer, see [java.lang.Math.ceil](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#ceil-double-) |
+| **floor(x)** | Returns x rounded down to the nearest integer, see [java.lang.Math.floor](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#floor-double-) |
+| **round(x)** | Returns x rounded to the nearest integer, see [java.lang.Math.round](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#round-double-) |
+| **signum(x)** | Returns -1.0 if x is less than zero, +1.0 if x is greater than zero, or 0.0 is x is equal to zero, see [java.lang.Math.signum](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#signum-double-) |
+| **sqrt(x)** | Returns the square root of x, see [java.lang.Math.sqrt](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#sqrt-double-) |
+| **cbrt(x)** | Returns the cube root of x, see [java.lang.Math.cbrt](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#cbrt-double-) |
+| **sin(x)** | Returns the sine of x, see [java.lang.Math.sin](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#sin-double-) |
+| **cos(x)** | Returns the cosine of x, see [java.lang.Math.cos](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#cos-double-) |
+| **tan(x)** | Returns the tangent of x, see [java.lang.Math.tan](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#tan-double-) |
+| **asin(x)** | Returns the arcsine of x, see [java.lang.Math.asin](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#asin-double-) |
+| **acos(x)** | Returns the arccosine of x, see [java.lang.Math.acos](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#acos-double-) |
+| **atan(x)** | Returns the arctangent of x, see [java.lang.Math.atan](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan-double-) |
+| **sinh(x)** | Returns the hyperbolic sine of x, see [java.lang.Math.sinh](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#sinh-double-) |
+| **cosh(x)** | Returns the hyperbolic cosine of x, see [java.lang.Math.cosh](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#cosh-double-) |
+| **tanh(x)** | Returns the hyperbolic tangent of x, see [java.lang.Math.tanh](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#tanh-double-) |
 | asinh(x) | Returns the hyperbolic arcsine of x |
 | acosh(x) | Returns the hyperbolic arccosine of x |
 | atanh(x) | Returns the hyperbolic arctangent of x |
-| **exp(x)** | Returns e raised to the power of x |
-| **log(x)** | Returns the natural logarithm of x |
+| **exp(x)** | Returns e raised to the power of x, see [java.lang.Math.exp](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#exp-double-) |
+| **log(x)** | Returns the natural logarithm of x, see [java.lang.Math.log](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#log-double-) |
 | log2(x) | Returns the base 2 logarithm of x |
-| **log10(x)** | Returns the base 10 logarithm of x |
-| **toradians(x)** | Returns x degrees converted to radians |
-| **todegrees(x)** | Returns x radians converted to degrees |
+| **log10(x)** | Returns the base 10 logarithm of x, see [java.lang.Math.log10](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#log10-double-) |
+| **toradians(x)** | Returns x degrees converted to radians, see [java.lang.Math.toRadians](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#toRadians-double-) |
+| **todegrees(x)** | Returns x radians converted to degrees, see [java.lang.Math.toDegrees](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#toDegrees-double-) |
 | not(x) | Returns 0.0 if x is non-zero otherwise returns 1.0 |
 | fact(x) | Returns the factorial of x, that is x! |
-| atan(y, x) | Returns the four-quadrant arctangent |
-| **atan2(y, x)** | Returns the four-quadrant arctangent |
-| **hypot(x, y)** | Returns sqrt(x^2 + y^2) |
+| atan(y, x) | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-) |
+| **atan2(y, x)** | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-) |
+| **hypot(x, y)** | Returns sqrt(x^2 + y^2), see [java.lang.Math.hypot](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#hypot-double-) |
 | log(b, x) | Returns the base b logarithm of x |
-| **max(x, y)** | Returns the more positive of x and y
-| **min(x, y)** | Returns the more negative of x and y |
-| **pow(x, y)** | Returns x to the power of y (same as x^y)|
+| **max(x, y)** | Returns the more positive of x and y, see [java.lang.Math.max](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-double-) |
+| **min(x, y)** | Returns the more negative of x and y, see [java.lang.Math.min](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#min-double-) |
+| **pow(x, y)** | Returns x to the power of y (same as x^y), see [java.lang.Math.pow](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#pow-double-)|
 | and(x, y) | Returns 1.0 (true) if x and y are both non-zero (true), otherwise returns 0.0 (false) |
 | or(x, y) | Returns 1.0 (true) if either x or y or both are non-zero (true), otherwise returns 0.0 (false) |
 | xor(x, y) | Returns 1.0 (true) if either x or y but not both are non-zero (true), otherwise returns 0.0 (false) |
