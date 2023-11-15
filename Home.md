@@ -69,13 +69,13 @@ The table below lists the available functions (those in **bold** are exactly equ
 | **todegrees(x)** | Returns x radians converted to degrees, see [java.lang.Math.toDegrees](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#toDegrees-double-) |
 | not(x) | Returns 0.0 if x is non-zero otherwise returns 1.0 |
 | fact(x) | Returns the factorial of x, that is x! |
-| atan(y, x) | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-) |
-| **atan2(y, x)** | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-) |
-| **hypot(x, y)** | Returns sqrt(x^2 + y^2), see [java.lang.Math.hypot](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#hypot-double-) |
+| atan(y, x) | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-double-) |
+| **atan2(y, x)** | Returns the four-quadrant arctangent, see [java.lang.Math.atan2](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#atan2-double-double-) |
+| **hypot(x, y)** | Returns sqrt(x^2 + y^2), see [java.lang.Math.hypot](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#hypot-double-double-) |
 | log(b, x) | Returns the base b logarithm of x |
-| **max(x, y)** | Returns the more positive of x and y, see [java.lang.Math.max](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-double-) |
-| **min(x, y)** | Returns the more negative of x and y, see [java.lang.Math.min](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#min-double-) |
-| **pow(x, y)** | Returns x to the power of y (same as x^y), see [java.lang.Math.pow](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#pow-double-)|
+| **max(x, y)** | Returns the more positive of x and y, see [java.lang.Math.max](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-double-double-) |
+| **min(x, y)** | Returns the more negative of x and y, see [java.lang.Math.min](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#min-double-double-double-) |
+| **pow(x, y)** | Returns x to the power of y (same as x^y), see [java.lang.Math.pow](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#pow-double-double-)|
 | and(x, y) | Returns 1.0 (true) if x and y are both non-zero (true), otherwise returns 0.0 (false) |
 | or(x, y) | Returns 1.0 (true) if either x or y or both are non-zero (true), otherwise returns 0.0 (false) |
 | xor(x, y) | Returns 1.0 (true) if either x or y but not both are non-zero (true), otherwise returns 0.0 (false) |
