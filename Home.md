@@ -42,7 +42,7 @@ The table below lists the available functions (those in **bold** are exactly equ
 | :------- | :---------- |
 | pi() | The ratio of a circle's circumference to its diameter, see [java.lang.Math.PI](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#PI) |
 | e() | The base of the natural logarithms, see [java.lang.Math.E](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#E) |
-| **abs(x)** | Returns the absolute value of x, see [java.lang.Math.abs](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#abs()) |
+| **abs(x)** | Returns the absolute value of x, see [java.lang.Math.abs](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#abs-double-) |
 | **ceil(x)** | Returns x rounded up to the nearest integer |
 | **floor(x)** | Returns x rounded down to the nearest integer |
 | **round(x)** | Returns x rounded to the nearest integer |
