@@ -1,34 +1,58 @@
 Welcome to the stringMathExpressionEvaluator wiki!
 
-StringMathExpressionEvaluator is used to find the numerical value of math expressions written as strings. The expression is composed of a series of [numbers](numbers), [operators](operators), and [functions](functions). The example code snippet below shows how to use StringMathExpressionEvaluator to evaluate four different math expressions:
+StringMathExpressionEvaluator is used to find the numerical value of math expressions written as strings. The expression can be composed of a series of [numbers](#numbers), [operators](#operators), and/or [functions](#functions). The example code snippet below shows how to use StringMathExpressionEvaluator to find the numerical value of six different math expressions (the last with a purposeful error):
 
 ```
     StringMathExpressionEvaluator smee = new StringMathExpressionEvaluator();
-    String expression = "sqrt(3^2 + 4^2)";
-    double value = smee.evaluate(expression);
-    System.out.println(expression " = " + value);
-    expression = "atan(1/sqrt(3))";
-    smee.setDegreeMode();
-    value = smee.evaluate(expression);
-    System.out.println(expression " = " + value);
-    expression = "(6 + sqrt((-6)^2-4*1*8))/(2*1)";
-    value = smee.evaluate(expression);
-    System.out.println(expression " = " + value);
-    expression = "(6 - sqrt((-6)^2-4*1*8))/(2*1)";
-    value = smee.evaluate(expression);
-    System.out.println(expression " = " + value);
+    String expression = "";
+    double value;
+    try {
+        expression = "17.3*(2-0.145)/7";
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value);
+
+        expression = "sqrt(3^2 + 4^2)";
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value);
+
+        expression = "atan(1/sqrt(3))";
+        smee.setDegreeMode(); //                <--- sets degree mode so atan will return its results in degrees rather than radians (the default)
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value + " degrees");
+        smee.setRadianMode(); //                <--- change back to radian mode
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value + " radians");
+
+        expression = "(6 + sqrt((-6)^2-4*1*8))/(2*1)";
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value);
+
+        expression = "(6 - sqrt((-6)^2-4*1*8))/(2*1)";
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value);
+
+        expression = "(6 - sqt((-6)^2-4*1*8))/(2*1)"; //   <--- sqrt misspelled here as sqt
+        value = smee.evaluate(expression);
+        System.out.println(expression " = " + value);
+    }
+    catch (InvalidMathExpressionException ex) {
+        System.out.println(expression + " : " + ex.getMessage());
+    }
 ```
 
-When this code executes, the following output would result:
+When the above code executes, the following output results:
 
 ```
+17.3*(2-0.145)/7 = 4.5845
 sqrt(3^2 + 4^2) = 5.0
-atan(1/sqrt(3)) = 30.000000000000004
+atan(1/sqrt(3)) = 30.000000000000004 degrees
+atan(1/sqrt(3)) = 0.5235987755982989 radians
 (6 + sqrt((-6)^2-4*1*8))/(2*1) = 4.0
 (6 - sqrt((-6)^2-4*1*8))/(2*1) = 2.0
+(6 - sqt((-6)^2-4*1*8))/(2*1) : Unknown function: sqt with one argument ending at position 22
 ```
 
-StringMathExpressionEvaluator evaluates all math expressions using Java's double precision arithmetic.
+StringMathExpressionEvaluator evaluates all math expressions using Java's double precision arithmetic. As a result, math expressions can evaluate to Double.NAN (for example taking the square root of a negative number or division of zero by zero), Double.NEGATIVE_INFINITY (for example division of a negative number by zero), or Double.POSITIVE_INFINITY (for example division of a positive number by zero). Also be aware of the usual caveats due to finite precision arithmetic when comparing numbers using the relational operators.
 
 ## Numbers
 A number is represented by a series of decimal digits '0' to '9' with a single optional decimal point '.' either before, after, or between the digits. At least one digit must be present. Scientific notation is also supported using the standard 'E' (or 'e') suffix followed by an optional sign followed by a series of decimal digits which represents a power of 10 multiplier. All numbers may be preceded by an optional sign. Some examples of valid numbers are:
@@ -58,14 +82,14 @@ The table below lists the available operators and is ordered from highest to low
 | > | >= | < | <= | greater than, greater than or equal, less than, less than or equal |
 | == | != |    |    | equality, non-equality |
 
-Operators at the same level of precedence are evaluated left-to-right within the expression with the exception of the exponentiation operator which is evaluated right-to-left. In other words, "7\*4/2%3" is equivalent to "((7\*4)/2)%3" but "1.2^1.3^1.4^1.5" is equivalent to "1.2^(1.3^(1.4^1.5))".
+Operators at the same level of precedence are evaluated left-to-right within the expression with the exception of the exponentiation operator which is evaluated right-to-left. In other words, "7/2\*4%3" is equivalent to "((7/2)\*4)%3" but "1.2^1.3^1.4^1.5" is equivalent to "1.2^(1.3^(1.4^1.5))".
 
 Parenthesis '(' and ')' can be used to group subexpressions to increase their precedence. For example, "3\*2+7" would evaluate to 13 but "3\*(2+7)" would evaluate to 27.
  
-Also note that unlike standard Java, the relational operators return a double type rather than a boolean type. They return 1.0 if the relation is true and 0.0 if the relation is false. This is similar to their behavior in C or C++ where the double value of 0.0 is treated as false and any non-zero value is treated as true.
+Note, unlike standard Java, the relational operators return a double type rather than a boolean type. They return 1.0 if the relation is true and 0.0 if the relation is false. This is similar to their behavior in C or C++ where the double value of 0.0 is treated as false and any non-zero value is treated as true.
 
 ## Functions
-The table below lists the available functions (those in **bold** are exactly equivalent to their namesake in <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html">java.lang.Math</a>). Note, by default, arguments to the trig functions are expected to be in radians and the inverse trig functions return their results in radians. That can be changed by using the setDegreeMode() method:
+The table below lists the available functions (those in **bold** are exactly equivalent to their namesake in [java.lang.Math](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html). Note, by default, arguments to the trig functions are expected to be in radians and the inverse trig functions return their results in radians. That can be changed by using the setDegreeMode() method:
 
 | Function | Description |
 | :------- | :---------- |
