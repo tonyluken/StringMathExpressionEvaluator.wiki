@@ -23,6 +23,7 @@ The table below lists the available operators and is ordered from highest to low
 
 | <span> | <span> | <span> | <span> | <span> |
 | --- | --- | --- | --- | --- |
+| ( | ) |    |    | parentheses |
 | + | - |    |    | unary sign |
 | ^ |   |   |    | exponentiation |
 | * | / | % |    | multiplication, division, modulus |
@@ -39,11 +40,11 @@ The table below lists the available functions (those in **bold** are exactly equ
 
 | Function | Description |
 | :------- | :---------- |
-| pi() | The ratio of a circle's circumference to its diameter, approximately 3.141592654 |
-| e() | The base of the natural logarithms, approximately 2.718281828 |
-| **abs(x)** | Returns the absolute value of x |
+| pi() | The ratio of a circle's circumference to its diameter, see [java.lang.Math.PI](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#PI) |
+| e() | The base of the natural logarithms, see [java.lang.Math.E](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#E) |
+| **abs(x)** | Returns the absolute value of x, see [java.lang.Math.abs](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#abs()) |
 | **ceil(x)** | Returns x rounded up to the nearest integer |
-| **floor(x)** | Returns x rounded down to the nearest interger |
+| **floor(x)** | Returns x rounded down to the nearest integer |
 | **round(x)** | Returns x rounded to the nearest integer |
 | **signum(x)** | Returns -1.0 if x is less than zero, +1.0 if x is greater than zero, or 0.0 is x is equal to zero |
 | **sqrt(x)** | Returns the square root of x |
